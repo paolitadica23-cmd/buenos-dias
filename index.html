@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buenos días, mi amor ☀️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Lora', Georgia, serif;
+      background: linear-gradient(180deg, #ffd7a8 0%, #ffb88c 35%, #f7a1a8 70%, #e98fb0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+      color: #4a2c2a;
+    }
+
+    /* Sol que sale */
+    .sol {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff6c9 0%, #ffd56b 55%, rgba(255, 200, 80, 0) 72%);
+      animation: amanecer 3s ease-out forwards;
+      z-index: 0;
+    }
+    @keyframes amanecer {
+      from { top: 100vh; opacity: 0.4; }
+      to   { top: -60px; opacity: 1; }
+    }
+
+    /* Corazones flotando */
+    .corazon {
+      position: fixed;
+      bottom: -40px;
+      font-size: 20px;
+      opacity: 0.7;
+      animation: flotar linear infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+    @keyframes flotar {
+      to { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+    }
+
+    .tarjeta {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(6px);
+      border-radius: 28px;
+      padding: 44px 34px 36px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(120, 50, 60, 0.25);
+      animation: aparecer 1.4s ease-out 0.8s both;
+    }
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(30px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .emoji { font-size: 46px; margin-bottom: 6px; }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      color: #c2416b;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .fecha {
+      font-size: 0.9rem;
+      color: #9a6b63;
+      margin-bottom: 22px;
+      text-transform: capitalize;
+    }
+
+    .mensaje {
+      font-size: 1.08rem;
+      line-height: 1.75;
+      margin-bottom: 26px;
+    }
+
+    .versiculo {
+      background: linear-gradient(135deg, #fff4e3, #ffe8ee);
+      border-left: 4px solid #e0a03c;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    .versiculo .titulo {
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b5782a;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .versiculo p {
+      font-style: italic;
+      font-size: 1.12rem;
+      line-height: 1.7;
+    }
+    .versiculo .cita {
+      display: block;
+      margin-top: 10px;
+      font-style: normal;
+      font-weight: 600;
+      color: #c2416b;
+      text-align: right;
+    }
+    .versiculo .version {
+      display: block;
+      font-size: 0.72rem;
+      color: #a58a80;
+      text-align: right;
+      margin-top: 2px;
+    }
+
+    .cuenta {
+      font-size: 0.98rem;
+      color: #7a4a44;
+      margin-bottom: 22px;
+    }
+    .cuenta strong {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.9rem;
+      color: #c2416b;
+    }
+
+    button {
+      font-family: 'Lora', serif;
+      font-size: 1rem;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 26px;
+      background: linear-gradient(135deg, #e2577f, #f08a5d);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(226, 87, 127, 0.35);
+      transition: transform 0.2s;
+    }
+    button:hover { transform: scale(1.05); }
+
+    .sorpresa {
+      margin-top: 18px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: #c2416b;
+      opacity: 0;
+      transition: opacity 0.8s;
+    }
+    .sorpresa.visible { opacity: 1; }
+
+    .firma {
+      margin-top: 22px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: #9a4f5e;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 2.4rem; }
+      .tarjeta { padding: 36px 22px 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sol"></div>
+
+  <main class="tarjeta">
+    <div class="emoji">☀️</div>
+    <h1>¡Buenos días, mi amor!</h1>
+    <div class="fecha" id="fecha"></div>
+
+    <p class="mensaje">
+      Que hoy abras los ojos sabiendo que alguien, aunque esté lejos,
+      ya está pensando en ti y pidiéndole a Dios que te cuide en cada paso.
+      Eres mi bendición favorita. Ten un día lleno de paz, fuerza y alegría. 💛
+    </p>
+
+    <section class="versiculo">
+      <div class="titulo">✝ Palabra para tu día</div>
+      <p>
+        <span id="texto"></span>
+        <span class="cita" id="cita"></span>
+        <span class="version">Reina-Valera 1909</span>
+      </p>
+    </section>
+
+    <p class="cuenta" id="cuenta"></p>
+
+    <button onclick="mostrarSorpresa()">Toca aquí 💌</button>
+    <div class="sorpresa" id="sorpresa">Te amo más que ayer y menos que mañana ❤️</div>
+
+    <div class="firma">Con todo mi amor, tu Novia y proximamente tu esposa </div>
+  </main>
+
+  <script>
+    // Versículos (Reina-Valera 1909, dominio público). Cambia uno cada día.
+    const versiculos = [
+      { texto: "Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad.",
+        cita: "Lamentaciones 3:22-23" },
+      { texto: "Este es el día que hizo Jehová: nos gozaremos y alegraremos en él.",
+        cita: "Salmos 118:24" },
+      { texto: "Jehová te bendiga, y te guarde: haga resplandecer Jehová su rostro sobre ti, y haya de ti misericordia: Jehová alce a ti su rostro, y ponga en ti paz.",
+        cita: "Números 6:24-26" },
+      { texto: "Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.",
+        cita: "Jeremías 29:11" },
+      { texto: "Oh Jehová, de mañana oirás mi voz; de mañana me presentaré a ti, y esperaré.",
+        cita: "Salmos 5:3" },
+      { texto: "Todo lo puedo en Cristo que me fortalece.",
+        cita: "Filipenses 4:13" },
+      { texto: "Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios será contigo en dondequiera que fueres.",
+        cita: "Josué 1:9" }
+    ];
+
+    const hoy = new Date();
+    const inicioAnio = new Date(hoy.getFullYear(), 0, 0);
+    const diaDelAnio = Math.floor((hoy - inicioAnio) / 86400000);
+    const v = versiculos[diaDelAnio % versiculos.length];
+
+    document.getElementById("texto").textContent = "“" + v.texto + "”";
+    document.getElementById("cita").textContent = "— " + v.cita;
+
+    document.getElementById("fecha").textContent = hoy.toLocaleDateString("es-CO", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric"
+    });
+
+    // Cuenta regresiva para vernos (cambia la fecha si hace falta)
+    const reencuentro = new Date(2026, 11, 30); // 30 de diciembre de 2026 (mes 11 = diciembre)
+    const hoySinHora = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+    const dias = Math.round((reencuentro - hoySinHora) / 86400000);
+    const cuenta = document.getElementById("cuenta");
+    if (dias > 1) {
+      cuenta.innerHTML = "Faltan <strong>" + dias + "</strong> días para abrazarte 🤍";
+    } else if (dias === 1) {
+      cuenta.innerHTML = "¡<strong>Mañana</strong> por fin te abrazo! 🤍";
+    } else if (dias === 0) {
+      cuenta.innerHTML = "¡<strong>Hoy</strong> nos vemos, mi amor! 🤍";
+    } else {
+      cuenta.style.display = "none";
+    }
+
+    function mostrarSorpresa() {
+      document.getElementById("sorpresa").classList.add("visible");
+      for (let i = 0; i < 15; i++) setTimeout(crearCorazon, i * 120);
+    }
+
+    // Corazones de fondo
+    function crearCorazon() {
+      const c = document.createElement("div");
+      c.className = "corazon";
+      c.textContent = ["❤️", "💛", "💕", "🤍"][Math.floor(Math.random() * 4)];
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.fontSize = 14 + Math.random() * 18 + "px";
+      c.style.animationDuration = 6 + Math.random() * 6 + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 12000);
+    }
+    setInterval(crearCorazon, 900);
+  </script>
+</body>
+</html>
